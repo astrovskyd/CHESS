@@ -71,7 +71,7 @@ class Board:
 
     def __init__(self):
         self.pieces: List[Piece] = []
-        self.turn = 0
+        self.turn: int = 0
 
         for pos in START_POSITIONS:
             try:
@@ -88,4 +88,20 @@ class Board:
 
         piece.move(move, self.pieces, self.turn)
 
+        if move.beats is not None:
+            self._beat_piece(piece, move)
+
         self.turn += 1
+
+    def _beat_piece(self, piece: Piece, move: Move):
+        for beaten_piece in self.pieces:
+            if beaten_piece.get_pos() != move.beats:
+                continue
+
+            if beaten_piece is piece:
+                continue
+
+            if beaten_piece.get_color() == piece.get_color():
+                raise InvalidPieceException("cant beat piece of same color")
+
+            self.pieces.remove(beaten_piece)

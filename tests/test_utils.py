@@ -1,5 +1,4 @@
-
-from .utils import is_pos_in_bounds
+from ..pieces.utils import is_pos_in_bounds
 
 
 # --- VALID POSITIONS ---

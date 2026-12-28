@@ -1,9 +1,9 @@
 import pytest
 
-from .exceptions import InvalidMoveException
-from .knight import Knight
-from .color import BLACK, WHITE
-from .move import Move
+from ..pieces.exceptions import InvalidMoveException
+from ..pieces.knight import Knight
+from ..pieces.color import BLACK, WHITE
+from ..pieces.move import Move
 
 
 # --- BASIC MOVEMENT ---

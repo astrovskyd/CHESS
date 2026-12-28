@@ -1,6 +1,6 @@
-from .factory import piece_factory
-from .color import Color
-from .pawn import Pawn
+from ..pieces.factory import piece_factory
+from ..pieces.color import Color
+from ..pieces.pawn import Pawn
 
 
 def test_factory_pawn():

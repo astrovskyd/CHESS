@@ -1,4 +1,4 @@
-from .assets import Assets
+from ..game.assets import Assets
 
 
 def test_assets_list_available_aseets():

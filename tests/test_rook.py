@@ -1,9 +1,9 @@
 import pytest
 
-from .exceptions import InvalidMoveException
-from .rook import Rook
-from .color import BLACK, WHITE
-from .move import Move
+from ..pieces.exceptions import InvalidMoveException
+from ..pieces.rook import Rook
+from ..pieces.color import BLACK, WHITE
+from ..pieces.move import Move
 
 
 # --- BASIC MOVEMENT ---

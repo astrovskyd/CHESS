@@ -1,9 +1,9 @@
 import pytest
 
-from .exceptions import InvalidMoveException
-from .pawn import Pawn
-from .color import BLACK, WHITE
-from .move import Move
+from ..pieces.exceptions import InvalidMoveException
+from ..pieces.pawn import Pawn
+from ..pieces.color import BLACK, WHITE
+from ..pieces.move import Move
 
 
 class DummyPiece:

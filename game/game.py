@@ -148,7 +148,7 @@ class Game:
                 if move.new_pos != pos:
                     continue
 
-                self.board.make_turn(self.selected_piece, move.new_pos)
+                self.board.make_turn(self.selected_piece, move)
 
                 self._clear_cursor()
                 self._draw()

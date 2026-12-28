@@ -62,7 +62,7 @@ class Game:
         """Draws board pieces"""
 
         # TODO: pre-load images for better performance
-        for piece in self.board.pieces:
+        for piece in self.board.get_pieces():
             self.surface.blit(pygame.image.load(self.assets.get_piece_image(piece)), self._get_pos(piece.get_pos()))
 
     def _draw_hints(self):
@@ -112,7 +112,7 @@ class Game:
 
     def _get_piece_on_tile(self, pos: int) -> Piece | None:
         """Returns piece on tile with given position, or None if there is no piece"""
-        for piece in self.board.pieces:
+        for piece in self.board.get_pieces():
             if piece.get_pos() == pos:
                 return piece
 
@@ -122,6 +122,7 @@ class Game:
         """Clears cursor state"""
         self.selected_piece = None
         self.available_moves = []
+
         debug("Cursor cleared")
 
     def _select_piece(self, pos: int):
@@ -132,7 +133,7 @@ class Game:
             return None
 
         self.selected_piece = piece
-        self.available_moves = piece.get_available_moves(self.board.pieces, self.board.turn)
+        self.available_moves = piece.get_available_moves(self.board.get_pieces(), self.board.get_turn())
 
         debug(f"Selected piece {piece.get_name()} at {piece.get_pos()}, available moves: {self.available_moves}")
 
@@ -160,9 +161,9 @@ class Game:
             return
 
         if (
-            self.board.turn % 2 == 0
+            self.board.get_turn() % 2 == 0
             and piece.get_color() == WHITE
-            or self.board.turn % 2 == 1
+            or self.board.get_turn() % 2 == 1
             and piece.get_color() == BLACK
         ):
             mouse_pos = self._mouse_pos()

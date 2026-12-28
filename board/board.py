@@ -71,36 +71,36 @@ class Board:
     field_names_x_rev = {value: key for key, value in field_names_x.items()}
 
     def __init__(self):
-        self.pieces: List[Piece] = []
-        self.turn: int = 0
+        self._pieces: List[Piece] = []
+        self._turn: int = 0
 
-        self.white_check: bool = False  # for rooking block
-        self.black_check: bool = False  # for rooking block
+        self._white_check: bool = False  # for rooking block
+        self._black_check: bool = False  # for rooking block
 
         for pos in START_POSITIONS:
             try:
-                self.pieces.append(piece_factory(Color(pos[0]), pos[1], int(pos[2:4])))
+                self._pieces.append(piece_factory(Color(pos[0]), pos[1], int(pos[2:4])))
             except ValueError:
                 print(f"Warning: piece {pos} is not implemented yet")
 
     def make_turn(self, piece: Piece, move: Move):
-        if piece not in self.pieces:
+        if piece not in self._pieces:
             raise InvalidPieceException()
 
-        if move not in piece.get_available_moves(self.pieces, self.turn):
+        if move not in piece.get_available_moves(self._pieces, self._turn):
             raise InvalidMoveException()
 
-        piece.move(move, self.pieces, self.turn)
+        piece.move(move, self._pieces, self._turn)
 
         if move.beats is not None:
             self._beat_piece(piece, move)
 
-        self.turn += 1
+        self._turn += 1
 
         self._is_check()
 
     def _beat_piece(self, piece: Piece, move: Move):
-        for beaten_piece in self.pieces:
+        for beaten_piece in self._pieces:
             if beaten_piece.get_pos() != move.beats:
                 continue
 
@@ -110,14 +110,14 @@ class Board:
             if beaten_piece.get_color() == piece.get_color():
                 raise InvalidPieceException("cant beat piece of same color")
 
-            self.pieces.remove(beaten_piece)
+            self._pieces.remove(beaten_piece)
 
     def _is_check(self) -> bool:
         white_king, black_king = self._get_kings()
         is_check = False
 
-        for piece in self.pieces:
-            for move in piece.get_available_moves(self.pieces, self.turn):
+        for piece in self._pieces:
+            for move in piece.get_available_moves(self._pieces, self._turn):
                 if move.beats == white_king.get_pos():
                     self.white_check = True
                     is_check = True
@@ -135,7 +135,7 @@ class Board:
         black_king: Piece | None = None
         white_king: Piece | None = None
 
-        for piece in self.pieces:
+        for piece in self._pieces:
             if piece.get_name() == "K":
                 if piece.get_color() == BLACK:
                     black_king = piece
@@ -154,3 +154,9 @@ class Board:
             raise BoardException("White king is not found")
 
         return (white_king, black_king)
+
+    def get_pieces(self) -> list[Piece]:
+        return self._pieces
+
+    def get_turn(self) -> int:
+        return self._turn

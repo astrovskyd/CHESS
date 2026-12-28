@@ -15,7 +15,7 @@ class Color:
         return self.color
 
     def __eq__(self, value):
-        if type(value) != type(self):
+        if type(value) is not type(self):
             return False
 
         return self.color == value.color

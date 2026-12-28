@@ -8,6 +8,11 @@ from copy import deepcopy
 
 
 class Piece(ABC):
+    def __init__(self, color: Color, name: str) -> None:
+        self.color: Color = color
+        self.name: str = name
+        self.moves: list[Move] = []
+
     def get_color(self) -> Color:
         """Gets piece color."""
         return self.color
@@ -20,6 +25,8 @@ class Piece(ABC):
         self.moves.append(move)
 
         self.pos = move.new_pos
+
+        return move
 
     def get_pos(self) -> int:
         """Gets current position of piece."""
@@ -41,7 +48,7 @@ class Piece(ABC):
 
     # Utilitary methods
 
-    def _walk_positions(self, other_pieces: list["Piece"], turn: int, offsets: set[int]) -> list[Move]:
+    def _walk_positions(self, other_pieces: list["Piece"], turn: int, offsets: list[int]) -> list[Move]:
         """walks through all positions using each offset. used for Q, R, B moves."""
         available_moves: list[Move] = []
         for offset in offsets:
@@ -82,7 +89,7 @@ class Piece(ABC):
         return available_moves
 
     def _get_last_computed_turn(self, turn: int) -> list[Move] | None:
-        """Gets last computed turn if exists. If turn = -1 forces to re-compute moves."""
+        """Gets last computed turn if exists. If turn = -1 returns None"""
         if turn == -1:
             return None
 
@@ -100,7 +107,7 @@ class Piece(ABC):
         self.available_moves = moves
 
     def __eq__(self, value):
-        if type(value) != type(self):
+        if type(value) is not type(self):
             return False
 
         return (
@@ -120,7 +127,7 @@ class Piece(ABC):
         
         valid_moves: list[Move] = []
 
-        current_king_pos: int = None
+        current_king_pos: int | None = None
         for piece in other_pieces:
             if piece.get_color() == self.get_color() and piece.get_name() == "K":
                 current_king_pos = piece.get_pos()

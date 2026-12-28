@@ -23,14 +23,13 @@ class Knight(Piece):
 
     @available_moves_time
     def get_available_moves(self, other_pieces: list[Piece], turn: int) -> list[Move]:
-        moves = self._get_last_computed_turn(turn)
+        moves: list[Move] | None = self._get_last_computed_turn(turn)
         if moves is not None:
             debug("using pre-computed available moves")
             return moves
 
         available_moves: list[Move] = []
-
-        offsets = [-21, -19, -12, -8, 8, 12, 19, 21]
+        offsets: list[int] = [-21, -19, -12, -8, 8, 12, 19, 21]
 
         for offset in offsets:
             new_pos = self.pos + offset
@@ -68,14 +67,15 @@ class Knight(Piece):
                     )
                 )
 
-        self._save_computed_turn(turn, moves)
+
+        self._save_computed_turn(turn, available_moves)
         debug("computed available moves")
         return available_moves
     
     def _force_get_available_moves(self, other_pieces: list["Piece"], turn: int) -> list[Move]:
         available_moves: list[Move] = []
 
-        offsets = [-21, -19, -12, -8, 8, 12, 19, 21]
+        offsets: list[int] = [-21, -19, -12, -8, 8, 12, 19, 21]
 
         for offset in offsets:
             new_pos = self.pos + offset

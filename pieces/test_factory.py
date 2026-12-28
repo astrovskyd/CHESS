@@ -63,7 +63,7 @@ def test_factory_wrong_piece():
 
 def test_factory_wrong_color():
     try:
-        piece_factory("b", "P", 12)
+        piece_factory(Color("b"), "P", 12)
         assert False
     except ValueError:
         assert True

@@ -16,19 +16,21 @@ class Bishop(Piece):
         self.color = color
         self.name = "B"
         self.last_computed_turn: int = -1
-        self.available_moves: list[int] = []
+        self.available_moves: list[Move] = []
 
         self.VALUE = 3
 
     @available_moves_time
-    def get_available_moves(self, other_pieces: list[Piece], turn: int) -> list[int]:
+    def get_available_moves(self, other_pieces: list[Piece], turn: int) -> list[Move]:
         moves = self._get_last_computed_turn(turn)
         if turn == self.last_computed_turn:
             debug("using pre-computed available moves")
             return self.available_moves
 
-        moves = self._walk_positions(other_pieces, turn, (-11, -9, 11, 9))
+        moves = self._walk_positions(other_pieces, turn, [-11, -9, 11, 9])
+
         self._save_computed_turn(turn, moves)
+
         return moves
 
     def _force_get_available_moves(self, other_pieces: list[Piece], turn: int) -> list[Move]:

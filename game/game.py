@@ -4,7 +4,7 @@ from typing import Dict
 
 from board.board import Board
 from .tile import Tile
-from .assets import Assets
+from .assets import Assets, Asset
 from pieces.piece import Piece
 from pieces.color import BLACK, WHITE
 from pieces.move import Move
@@ -34,7 +34,7 @@ class Game:
 
         # Board config
         self.board: Board = Board()
-        self.assets: Assets = Assets().load("pixel")
+        self.assets: Asset = Assets().load("pixel")
 
         # Tiles
         self.tiles: list[Tile] = []
@@ -93,7 +93,7 @@ class Game:
         tile: Tile = self.tiles_dict[pos]
         return tile.get_piece_coords()
 
-    def _mouse_pos(self) -> int:
+    def _mouse_pos(self) -> int | None:
         """Returns tile number from current mouse coordinates"""
 
         mouse_position: tuple[int, int] = pygame.mouse.get_pos()
@@ -110,7 +110,7 @@ class Game:
 
         return coord_x + coord_y * 10
 
-    def _get_piece_on_tile(self, pos: int):
+    def _get_piece_on_tile(self, pos: int) -> Piece | None:
         """Returns piece on tile with given position, or None if there is no piece"""
         for piece in self.board.pieces:
             if piece.get_pos() == pos:
@@ -126,7 +126,10 @@ class Game:
 
     def _select_piece(self, pos: int):
         """Selects piece and shows available moves"""
-        piece: Piece = self._get_piece_on_tile(pos)
+        piece: Piece | None = self._get_piece_on_tile(pos)
+
+        if piece is None:
+            return None
 
         self.selected_piece = piece
         self.available_moves = piece.get_available_moves(self.board.pieces, self.board.turn)
@@ -137,29 +140,39 @@ class Game:
         debug(f"LMB {self._mouse_pos()}")
 
         pos = self._mouse_pos()
-        if self.selected_piece != None:
+        if pos is None:
+            return None
+        
+        if self.selected_piece is not None:
             for move in self.available_moves:
                 if move.new_pos != pos:
                     continue
 
-                self.board.make_turn(self.selected_piece, move)
+                self.board.make_turn(self.selected_piece, move.new_pos)
+
                 self._clear_cursor()
                 self._draw()
 
                 return
 
         piece = self._get_piece_on_tile(pos)
-        if piece:
-            if (
-                self.board.turn % 2 == 0
-                and piece.get_color() == WHITE
-                or self.board.turn % 2 == 1
-                and piece.get_color() == BLACK
-            ):
-                self._select_piece(self._mouse_pos())
-                self._draw()
-
+        if not piece:
+            return
+        
+        if (
+            self.board.turn % 2 == 0
+            and piece.get_color() == WHITE
+            or self.board.turn % 2 == 1
+            and piece.get_color() == BLACK
+        ):
+            mouse_pos = self._mouse_pos()
+            if mouse_pos is None:
                 return
+            
+            self._select_piece(mouse_pos)
+            self._draw()
+
+            return
 
     def _rmb_click(self):
         debug(f"RMB {self._mouse_pos()}")

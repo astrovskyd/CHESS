@@ -23,11 +23,11 @@ class King(Piece):
         self.VALUE = 0
 
     @available_moves_time
-    def get_available_moves(self, other_pieces: list[Piece], turn: int) -> list[int]:
-        moves: list[Move] = self._get_last_computed_turn(turn)
-        if moves is not None:
+    def get_available_moves(self, other_pieces: list[Piece], turn: int) -> list[Move]:
+        available_moves: list[Move] | None = self._get_last_computed_turn(turn)
+        if available_moves is not None:
             debug("using pre-computed available moves")
-            return self.available_moves
+            return available_moves
 
         moves: list[Move] = []
 

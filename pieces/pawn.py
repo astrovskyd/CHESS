@@ -1,7 +1,7 @@
 from .piece import Piece
-from .color import Color, BLACK, WHITE
+from .color import Color, BLACK
 from .move import Move
-from .exceptions import InvalidColorException, InvalidMoveException
+from .exceptions import InvalidColorException
 from logging import debug
 from .decorators import available_moves_time
 
@@ -61,8 +61,8 @@ class Pawn(Piece):
                     )
 
         # En passant rule
-        needed_right_piece_pos = self.pos + 1
-        needed_left_piece_pos = self.pos - 1
+        needed_right_piece_pos: int = self.pos + 1
+        needed_left_piece_pos: int = self.pos - 1
         for piece in other_pieces:
             if piece.get_color() == self.get_color():
                 continue
@@ -99,7 +99,7 @@ class Pawn(Piece):
         # move forward for 1 cell
         expected_move: int = self.pos + 10 if self.get_color() == BLACK else self.pos - 10
 
-        blocked = False
+        blocked: bool = False
         for piece in other_pieces:
             if piece.get_pos() == expected_move:
                 blocked = True

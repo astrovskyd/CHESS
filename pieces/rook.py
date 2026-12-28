@@ -28,7 +28,7 @@ class Rook(Piece):
 
             return moves
 
-        moves = self._walk_positions(other_pieces, turn, (-1, 1, 10, -10))
+        moves = self._walk_positions(other_pieces, turn, [-1, 1, 10, -10])
         self._save_computed_turn(turn, moves)
 
         return moves

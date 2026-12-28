@@ -73,8 +73,9 @@ class Board:
     def __init__(self):
         self.pieces: List[Piece] = []
         self.turn: int = 0
-        self.white_check: bool = False
-        self.black_check: bool = False
+
+        self.white_check: bool = False  # for rooking block
+        self.black_check: bool = False  # for rooking block
 
         for pos in START_POSITIONS:
             try:
@@ -96,7 +97,7 @@ class Board:
 
         self.turn += 1
 
-        # self._is_check() TODO: finish is_check
+        self._is_check()
 
     def _beat_piece(self, piece: Piece, move: Move):
         for beaten_piece in self.pieces:
@@ -119,9 +120,11 @@ class Board:
             for move in piece.get_available_moves(self.pieces, self.turn):
                 if move.beats == white_king.get_pos():
                     self.white_check = True
+                    is_check = True
 
                 if move.beats == black_king.get_pos():
                     self.black_check = True
+                    is_check = True
 
         if is_check:
             debug("check!")

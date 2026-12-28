@@ -17,11 +17,12 @@ Positions start from top-left corner due to pygame coordinate system.
 """
 
 from typing import List
-from .exceptions import InvalidPieceException, InvalidMoveException
+from .exceptions import InvalidPieceException, InvalidMoveException, BoardException
 from pieces.factory import piece_factory
 from pieces.piece import Piece
-from pieces.color import Color
+from pieces.color import Color, WHITE, BLACK
 from pieces.move import Move
+from logging import debug
 
 START_POSITIONS = [
     # White pawns
@@ -72,6 +73,8 @@ class Board:
     def __init__(self):
         self.pieces: List[Piece] = []
         self.turn: int = 0
+        self.white_check: bool = False
+        self.black_check: bool = False
 
         for pos in START_POSITIONS:
             try:
@@ -93,6 +96,8 @@ class Board:
 
         self.turn += 1
 
+        # self._is_check() TODO: finish is_check
+
     def _beat_piece(self, piece: Piece, move: Move):
         for beaten_piece in self.pieces:
             if beaten_piece.get_pos() != move.beats:
@@ -105,3 +110,44 @@ class Board:
                 raise InvalidPieceException("cant beat piece of same color")
 
             self.pieces.remove(beaten_piece)
+
+    def _is_check(self) -> bool:
+        white_king, black_king = self._get_kings()
+        is_check = False
+
+        for piece in self.pieces:
+            for move in piece.get_available_moves(self.pieces, self.turn):
+                if move.beats == white_king.get_pos():
+                    self.white_check = True
+
+                if move.beats == black_king.get_pos():
+                    self.black_check = True
+
+        if is_check:
+            debug("check!")
+
+        return is_check
+
+    def _get_kings(self) -> tuple[Piece, Piece]:
+        black_king: Piece | None = None
+        white_king: Piece | None = None
+
+        for piece in self.pieces:
+            if piece.get_name() == "K":
+                if piece.get_color() == BLACK:
+                    black_king = piece
+                elif piece.get_color() == WHITE:
+                    white_king = piece
+                else:
+                    raise InvalidPieceException("piece is not black or white")
+
+            if black_king is not None and white_king is not None:
+                break
+
+        if black_king is None:
+            raise BoardException("Black king is not found")
+
+        if white_king is None:
+            raise BoardException("White king is not found")
+
+        return (white_king, black_king)

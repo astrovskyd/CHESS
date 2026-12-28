@@ -1,7 +1,7 @@
 from .piece import Piece
-from .color import Color, BLACK, WHITE
+from .color import Color
 from .move import Move
-from .exceptions import InvalidColorException, InvalidMoveException
+from .exceptions import InvalidColorException
 from logging import debug
 from .decorators import available_moves_time
 from .utils import is_pos_in_bounds
@@ -67,11 +67,10 @@ class Knight(Piece):
                     )
                 )
 
-
         self._save_computed_turn(turn, available_moves)
         debug("computed available moves")
         return available_moves
-    
+
     def _force_get_available_moves(self, other_pieces: list["Piece"], turn: int) -> list[Move]:
         available_moves: list[Move] = []
 

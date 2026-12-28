@@ -1,7 +1,6 @@
 from abc import ABC, abstractmethod
 from .color import Color
 from .move import Move
-from .exceptions import InvalidMoveException, InvalidColorException
 from .utils import is_pos_in_bounds
 from logging import debug
 from copy import deepcopy
@@ -115,16 +114,16 @@ class Piece(ABC):
             and self.get_name() == value.get_name()
             and self.get_pos() == value.get_pos()
         )
-    
+
     def _avoid_check(self, other_pieces: list["Piece"], turn: int, moves: list[Move]) -> list[Move]:
         """
-            Removes moves that would put the king in check.
+        Removes moves that would put the king in check.
 
-            Piece checks if move is valid by simulating it on a copy of the board and checking if the king is in check after the move.
+        Piece checks if move is valid by simulating it on a copy of the board and checking if the king is in check after the move.
         """
-        if turn == -1: # avoid infinite recursion
+        if turn == -1:  # avoid infinite recursion
             return moves
-        
+
         valid_moves: list[Move] = []
 
         current_king_pos: int | None = None
@@ -140,13 +139,14 @@ class Piece(ABC):
             self_copy.move(move, other_pieces_copy, turn)
             king_in_check = False
             for piece in other_pieces_copy:
-                if piece.get_color() != self.get_color(): # no need to check pieces of the same color
-                    if current_king_pos in [move.new_pos for move in piece._force_get_available_moves(other_pieces_copy, -1)]:
+                if piece.get_color() != self.get_color():  # no need to check pieces of the same color
+                    if current_king_pos in [
+                        move.new_pos for move in piece._force_get_available_moves(other_pieces_copy, -1)
+                    ]:
                         king_in_check = True
                         break
-       
+
             if not king_in_check:
                 valid_moves.append(move)
-        
+
         return valid_moves
-       

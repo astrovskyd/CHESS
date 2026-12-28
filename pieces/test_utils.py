@@ -1,4 +1,3 @@
-import pytest
 
 from .utils import is_pos_in_bounds
 

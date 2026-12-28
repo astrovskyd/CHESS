@@ -1,5 +1,5 @@
 from .piece import Piece
-from .color import Color, BLACK, WHITE
+from .color import Color
 from .move import Move
 from .exceptions import InvalidColorException
 from logging import debug

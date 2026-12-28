@@ -142,7 +142,7 @@ class Game:
         pos = self._mouse_pos()
         if pos is None:
             return None
-        
+
         if self.selected_piece is not None:
             for move in self.available_moves:
                 if move.new_pos != pos:
@@ -158,7 +158,7 @@ class Game:
         piece = self._get_piece_on_tile(pos)
         if not piece:
             return
-        
+
         if (
             self.board.turn % 2 == 0
             and piece.get_color() == WHITE
@@ -168,7 +168,7 @@ class Game:
             mouse_pos = self._mouse_pos()
             if mouse_pos is None:
                 return
-            
+
             self._select_piece(mouse_pos)
             self._draw()
 

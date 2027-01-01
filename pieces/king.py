@@ -5,6 +5,7 @@ from .exceptions import InvalidColorException
 from logging import debug
 from .decorators import available_moves_time
 from .utils import is_pos_in_bounds
+from .names import ROOK
 
 
 class King(Piece):
@@ -52,11 +53,13 @@ class King(Piece):
         if turn != -1:
             moves = self._avoid_check(other_pieces, turn, moves)
 
+        # TODO: castling
+
         self._save_computed_turn(turn, moves)
         debug("computed moves")
         return moves
 
-    def _force_get_available_moves(self, other_pieces: list["Piece"], turn: int) -> list[Move]:
+    def _force_get_available_moves(self, other_pieces: list[Piece], turn: int) -> list[Move]:
         moves: list[Move] = []
 
         offsets: list[int] = [10, 9, 11, 1, -1, -10, -9, -11]
@@ -69,3 +72,20 @@ class King(Piece):
             moves.append(Move(prev_pos=self.pos, new_pos=new_pos, turn=turn, beats=None))
 
         return moves
+
+
+def get_rooks(pieces: list[Piece], color: Color) -> tuple[Piece | None, Piece | None]:
+    """
+    get rooks returns left and right rook (if exists)
+    """
+    left_rook = None
+    right_rook = None
+
+    for piece in pieces:
+        if piece.get_color() is not color:
+            continue
+
+        if piece.get_name() != ROOK:
+            continue
+
+    return left_rook, right_rook

@@ -52,8 +52,9 @@ class King(Piece):
 
         if turn != -1:
             moves = self._avoid_check(other_pieces, turn, moves)
-
-        # TODO: castling
+        
+        if len(self.moves) != 0:
+            left_rook, right_rook = get_castling_rooks(other_pieces, self.color)
 
         self._save_computed_turn(turn, moves)
         debug("computed moves")
@@ -74,7 +75,7 @@ class King(Piece):
         return moves
 
 
-def get_rooks(pieces: list[Piece], color: Color) -> tuple[Piece | None, Piece | None]:
+def get_castling_rooks(pieces: list[Piece], color: Color) -> tuple[Piece | None, Piece | None]:
     """
     get rooks returns left and right rook (if exists)
     """
@@ -86,6 +87,9 @@ def get_rooks(pieces: list[Piece], color: Color) -> tuple[Piece | None, Piece | 
             continue
 
         if piece.get_name() != ROOK:
+            continue
+
+        if len(piece.get_moves()) > 0:
             continue
 
     return left_rook, right_rook

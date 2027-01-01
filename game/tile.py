@@ -21,7 +21,7 @@ class Tile:
         """Returns coordinates of tile in pixels"""
         return Rect(self.pos_x, self.pos_y, self.width, self.width)
 
-    def get_color(self):
+    def get_color(self) -> Color:
         """Returns color of tile"""
         return self.color
 
